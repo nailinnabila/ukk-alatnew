@@ -1,0 +1,58 @@
+:root {
+	--blue: #858796;
+	--primary: #858796;
+}
+
+/* Sidebar gradient override (primary -> gray) */
+.bg-gradient-primary {
+	background: linear-gradient(180deg, #858796 10%, #5a5c69 100%) !important;
+	background-color: #858796 !important;
+}
+
+/* Links follow primary color */
+a {
+	color: var(--primary) !important;
+}
+
+a:hover {
+	color: var(--gray-dark) !important;
+}
+
+/* Primary buttons use gray */
+.btn-primary {
+	background-color: var(--primary) !important;
+	border-color: var(--primary) !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+	background-color: var(--gray-dark) !important;
+	border-color: var(--gray-dark) !important;
+}
+
+/* Outline primary */
+.btn-outline-primary {
+	color: var(--primary) !important;
+	border-color: var(--primary) !important;
+}
+
+.btn-outline-primary:hover {
+	background-color: var(--primary) !important;
+	color: #fff !important;
+}
+
+/* Form controls, sliders, checkboxes */
+.custom-control-input:checked ~ .custom-control-label::before {
+	background-color: var(--primary) !important;
+	border-color: var(--primary) !important;
+}
+
+.custom-range::-webkit-slider-thumb {
+	background-color: var(--primary) !important;
+}
+
+/* Dropdown active */
+.dropdown-item.active,
+.dropdown-item:active {
+	background-color: var(--primary) !important;
+}

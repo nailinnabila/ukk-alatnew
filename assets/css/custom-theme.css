@@ -1,0 +1,177 @@
+/* Theme overrides: convert primary blue palette to gray variants */
+:root {
+	--primary: #6b7280;
+	--secondary: #9ca3af;
+	--background: #f3f4f6;
+	--gray: #9ca3af;
+}
+
+body {
+	background-color: var(--background) !important;
+	color: #374151;
+}
+
+/* Buttons, backgrounds and text that used the primary blue */
+.btn-primary,
+.bg-primary,
+.page-item.active .page-link,
+.list-group-item.active,
+.nav-pills .nav-link.active {
+	background-color: var(--primary) !important;
+	border-color: var(--primary) !important;
+	color: #fff !important;
+}
+
+.text-primary,
+a {
+	color: var(--primary) !important;
+}
+
+/* Login/header gradient override (was blue) */
+.bg-gradient-primary {
+	background-color: var(--primary) !important;
+	background-image: linear-gradient(
+		180deg,
+		var(--primary) 10%,
+		var(--secondary) 100%
+	) !important;
+	background-size: cover !important;
+}
+
+/* Focus/outline adjustments (replace blue glow) */
+.form-control:focus,
+.custom-select:focus {
+	box-shadow: 0 0 0 0.2rem rgba(107, 114, 128, 0.15) !important;
+	border-color: var(--secondary) !important;
+}
+
+/* Keep things neat for cards and navbar backgrounds */
+.card,
+.dropdown-menu,
+.modal-content {
+	background-color: #fff;
+}
+
+/* Ensure links in nav are readable */
+.navbar-nav .nav-link {
+	color: #4b5563 !important;
+}
+
+/* Small helper for borders */
+.border-primary {
+	border-color: var(--primary) !important;
+}
+
+/* Sidebar: dark-blue (biru kehitaman) glossy look + white menu text + smooth hover */
+#accordionSidebar,
+.sidebar.bg-gradient-primary {
+	background-color: #071b2a !important; /* dark bluish base */
+	background-image:
+		linear-gradient(
+			180deg,
+			rgba(255, 255, 255, 0.02),
+			rgba(255, 255, 255, 0.03)
+		),
+		linear-gradient(180deg, #071b2a 0%, #03161f 100%); /* subtle glossy overlay */
+	box-shadow:
+		0 6px 20px rgba(2, 6, 23, 0.55) inset,
+		0 2px 12px rgba(2, 6, 23, 0.6);
+}
+
+/* Brand area glossy subtle highlight */
+.sidebar .sidebar-brand {
+	border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+	background-image: linear-gradient(
+		180deg,
+		rgba(255, 255, 255, 0.03),
+		transparent
+	);
+}
+
+/* Menu text and icons: always white, keep specificity minimal to avoid unrelated changes */
+#accordionSidebar .nav-link,
+#accordionSidebar .sidebar-heading,
+#accordionSidebar .sidebar-brand-text,
+#accordionSidebar .nav-link .fas,
+.sidebar .nav-link .fas {
+	color: #ffffff !important;
+}
+
+/* Links in sidebar: white text and subtle transparent hover highlight with smooth transition */
+#accordionSidebar .nav-link {
+	color: #ffffff !important;
+	transition:
+		background-color 240ms ease,
+		color 160ms ease,
+		transform 180ms ease;
+}
+
+#accordionSidebar .nav-link:hover,
+#accordionSidebar .nav-item.active > .nav-link {
+	background: linear-gradient(
+		90deg,
+		rgba(255, 255, 255, 0.02),
+		rgba(255, 255, 255, 0.03)
+	) !important;
+	color: #ffffff !important;
+	text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Subtle shine animation when hovering (very lightweight) */
+#accordionSidebar .nav-link::after {
+	content: "";
+	display: block;
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	bottom: 0;
+	pointer-events: none;
+	background: linear-gradient(
+		120deg,
+		rgba(255, 255, 255, 0) 0%,
+		rgba(255, 255, 255, 0.03) 50%,
+		rgba(255, 255, 255, 0) 100%
+	);
+	opacity: 0;
+	transition:
+		opacity 260ms ease,
+		transform 260ms ease;
+	transform: translateX(-12%);
+}
+
+#accordionSidebar .nav-link:hover::after {
+	opacity: 1;
+	transform: translateX(12%);
+}
+
+/* Keep collapsed/active chevrons and other small elements readable */
+#accordionSidebar .collapse .nav-link,
+#accordionSidebar .nav-item .nav-link i {
+	color: #ffffff !important;
+}
+
+/* Stronger specificity fallback to beat existing .sidebar-dark rules */
+.sidebar.sidebar-dark#accordionSidebar,
+.sidebar-dark#accordionSidebar,
+.sidebar-dark.bg-gradient-primary#accordionSidebar {
+	background-color: #071b2a !important;
+	background-image:
+		linear-gradient(
+			180deg,
+			rgba(255, 255, 255, 0.02),
+			rgba(255, 255, 255, 0.03)
+		),
+		linear-gradient(180deg, #071b2a 0%, #03161f 100%) !important;
+	box-shadow:
+		0 6px 20px rgba(2, 6, 23, 0.55) inset,
+		0 2px 12px rgba(2, 6, 23, 0.6) !important;
+}
+
+.sidebar-dark .nav-item .nav-link,
+.sidebar-dark .nav-item .nav-link i,
+.sidebar-dark .sidebar-heading,
+.sidebar-dark .sidebar-brand,
+.sidebar-dark .sidebar-brand-text {
+	color: #ffffff !important;
+}
